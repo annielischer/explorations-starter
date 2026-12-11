@@ -266,7 +266,7 @@ def choose_profs(clas):
             
         case "rogu":
             # EXPERTISE!!!!!
-            skills = ["acrob", "athle", "decept", "insig", "intim", "inves", "perce", "persu", "sloha", "steal"]
+            skills = ["acrob", "athle", "decep", "insig", "intim", "inves", "perce", "persu", "sloha", "steal"]
             num = 4
             
         case "sorc":
@@ -315,9 +315,7 @@ def find_skills(mods, profs):
           "survi":mods["wis"]}
     
     for item in profs:
-        print(skills[item])
         skills[item] +=2
-        print(skills[item])
     
     return skills
     

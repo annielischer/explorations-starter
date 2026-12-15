@@ -228,7 +228,17 @@ def sort_stats(clas, stat_nums):
 
 
 def choose_profs(clas):
-    
+    """ Takes in clas
+        Uses match-case to determine which skills are valid and the number being choosen
+        
+        Chooses a random skill to be proficent in (for each time required)
+        
+        returns all proficent skills in a sorted list
+        
+        NOT INCLUDED:
+            Rogue Expertise (double proficency)
+            Race Based Skill Proficencies (just Elfs?)
+    """
     final_list = []
     
     match clas:
@@ -291,10 +301,20 @@ def choose_profs(clas):
         # Removes the choosen Skill as an option for future runs of the loop
         skills.remove(prof_skill)
         
+
     return sorted(final_list)
 
     
 def find_skills(mods, profs):
+    """ Takes in the dict of modifiers and list of proficencies
+        Assigns modifier values to corresponding skill
+        
+        If skill in list of proficences, adds 2 to the modifier value
+        
+        Returns dict of skills with modifier values
+    """
+    
+    # Assigning modifier value to each skill
     skills = {"acrob":mods["dex"],
           "anhan":mods["wis"],
           "arcan":mods["int"],
@@ -314,35 +334,13 @@ def find_skills(mods, profs):
           "steal":mods["dex"],
           "survi":mods["wis"]}
     
+    # Adds 2 to all proficent skills
     for item in profs:
         skills[item] +=2
     
     return skills
     
-
-# HOW TO GRAB THE STUFF!!!!!!!!
-# raw_stats = roll_stats()
-# stats, mods = sort_stats("barb",raw_stats)
-# skills = {"acrob":mods["dex"],
-#           "anhan":mods["wis"],
-#           "arcan":mods["int"],
-#           "athle":mods["str"],
-#           "decep":mods["cha"],
-#           "histo":mods["int"],
-#           "insig":mods["wis"],
-#           "intim":mods["cha"],
-#           "inves":mods["int"],
-#           "medic":mods["wis"],
-#           "natur":mods["int"],
-#           "perce":mods["wis"],
-#           "perfo":mods["cha"],
-#           "persu":mods["cha"],
-#           "relig":mods["int"],
-#           "sloha":mods["dex"],
-#           "steal":mods["dex"],
-#           "survi":mods["wis"]}
-
-
+    
 
 if __name__ == ("__main__"):
     clas = "barb"

@@ -67,7 +67,6 @@ def obtain_clas():
     """ Asks user for a str 1-12
         If input is invalid obtains a random int in the same range and turns it to str
         Assigns value to variable clas depending on the number given
-        Prints to the user to inform them of what Class was chosen
         Returns the clas """
     
     clas_ask = input("What Class would you like to be? Please input the corresponding number:\n"
@@ -91,40 +90,53 @@ def obtain_clas():
         print("Sorry, that was not a valid input. Your class has now been put up to chance.\n")
         clas_ask = str(random.randint(1,12))
     
-    # Sets the value of <clas> to the corresponding shorthand and informs the user of their decision
+    # Sets the value of <clas> to the corresponding shorthand
+    
+    # Barbarian
     if clas_ask == "1":
         clas = "barb"
-        
+    
+    # Bard
     elif clas_ask == "2":
         clas = "bard"
         
+    # Cleric
     elif clas_ask == "3":
         clas = "cler"
 
+    # Druid
     elif clas_ask == "4":
         clas = "drui"
     
+    # Fighter
     elif clas_ask == "5":
         clas = "figh"
 
+    # Monk
     elif clas_ask == "6":
         clas = "monk"
 
+    # Paladin
     elif clas_ask == "7":
         clas = "pala"
    
+   # Ranger
     elif clas_ask == "8":
         clas = "rang"
   
+    # Rogue
     elif clas_ask == "9":
         clas = "rogu"
    
+    # Sorcerer
     elif clas_ask == "10":
         clas = "sorc"
-  
+        
+    # Warlock
     elif clas_ask == "11":
         clas = "warl"
-
+        
+    # Wizard
     elif clas_ask == "12":
         clas = "wiza"
 
@@ -133,6 +145,13 @@ def obtain_clas():
     
 
 def obtain_race():
+    """ Asks user for a str 1-9
+        If input is invalid obtains a random int in the same range and turns it to str
+        Assigns value to variable race depending on the number given
+            If race has multiple types again asks for a str number and defines type accordingly
+            If race only has one type assigns type as "" (a blank str)
+        Returns the race and type """
+    
     race_ask = input("What Race would you like to be? Please input the corresponding number:\n"
                      "1. Dragonborn\n"
                      "2. Dwarf\n"
@@ -362,6 +381,21 @@ def obtain_race():
 
 
 def prof_printer(prof_list, skills, msg):
+    """Takes in the generated list of proficencies,
+    a complete list of all the skills,
+    and the specific skill being printed (including a ":" at the end for printing purposes)
+    
+    takes the first (lowercased) 5 letters of the <msg> (with two corrections for the outliers of "anhan" and "sloha")
+    
+    uses the first 5 letters to find if user is proficent
+    
+    prints with + if proficient
+    
+    prints without a + if not proficient
+        
+    """
+    
+    # To find the shorthand variable name of the skill
     variable = msg[0:5].lower()
     
     # to correct for the two exceptions (Animal Handling and Sleight of Hand)
@@ -370,11 +404,13 @@ def prof_printer(prof_list, skills, msg):
     if variable == "sleig":
         variable = "sloha"
     
+    # This is for adding a "+" to the numbers equal to zero and greater because not having the "+" there was visually bothering me
     if skills[variable] >= 0:
         skills_variable = "+"+str(skills[variable])
     else:
         skills_variable = str(skills[variable])
     
+    # This is to see if user is proficient in this skill, if they are add a "+" to the beginning to signify as such
     if variable in prof_list:
         print("+", msg, skills_variable)
     else:
@@ -484,7 +520,7 @@ if __name__ == ("__main__"):
     
     
     # For iterating and making things look nice 
-    list_of_skills=("Acrobatics:", "Animal Handling:", "Arcana:", "Athletics:", "Deception:", "History:", "Insight:", "Intimidation:", "Investigation:", "Medicine:", "Nature:", "Perception:", "Performance:", "Persuation", "Religon:", "Sleight of Hand:", "Stealth:", "Survival:")
+    list_of_skills=("Acrobatics:", "Animal Handling:", "Arcana:", "Athletics:", "Deception:", "History:", "Insight:", "Intimidation:", "Investigation:", "Medicine:", "Nature:", "Perception:", "Performance:", "Persuation:", "Religon:", "Sleight of Hand:", "Stealth:", "Survival:")
     # Prints user's skills and designates which is proficient
     for item in list_of_skills:
         prof_printer(profs, skills, item)
@@ -493,7 +529,7 @@ if __name__ == ("__main__"):
         # IN final_math
             # Rogue Expertise
             # Race proficencies (only elf?)
-
+    # Make READ.ME
     
 
     
